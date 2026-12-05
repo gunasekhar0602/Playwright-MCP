@@ -26,17 +26,26 @@ pipeline {
     stages {
         stage('Build Docker Image') {
             steps {
-                sh 'docker compose build playwright-tests'
+                script {
+                    if (isUnix()) {
+                        sh 'docker compose build playwright-tests'
+                    } else {
+                        bat 'docker compose build playwright-tests'
+                    }
+                }
             }
         }
 
         stage('Run Playwright Tests') {
             steps {
-                sh """
-                    docker compose run --rm \
-                        -e CI=1 \
-                        playwright-tests ${params.TEST_SUITE}
-                """
+                script {
+                    def command = "docker compose run --rm -e CI=1 playwright-tests ${params.TEST_SUITE}"
+                    if (isUnix()) {
+                        sh command
+                    } else {
+                        bat command
+                    }
+                }
             }
         }
     }
@@ -48,7 +57,13 @@ pipeline {
                 allowEmptyArchive: true,
                 fingerprint: true
             )
-            sh 'docker compose down --remove-orphans'
+            script {
+                if (isUnix()) {
+                    sh 'docker compose down --remove-orphans'
+                } else {
+                    bat 'docker compose down --remove-orphans'
+                }
+            }
         }
     }
 }
