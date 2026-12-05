@@ -5,6 +5,8 @@ pipeline {
         timestamps()
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20'))
+        timeout(time: 60, unit: 'MINUTES')
+        skipDefaultCheckout(true)
     }
 
     triggers {
@@ -24,6 +26,24 @@ pipeline {
     }
 
     stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Verify Docker') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh 'docker version && docker compose version'
+                    } else {
+                        bat 'docker version && docker compose version'
+                    }
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 script {
@@ -39,7 +59,7 @@ pipeline {
         stage('Run Playwright Tests') {
             steps {
                 script {
-                    def command = "docker compose run --rm -e CI=1 playwright-tests ${params.TEST_SUITE}"
+                    def command = "docker compose run --rm -T -e CI=1 playwright-tests ${params.TEST_SUITE}"
                     if (isUnix()) {
                         sh command
                     } else {
@@ -51,6 +71,12 @@ pipeline {
     }
 
     post {
+        success {
+            echo "Playwright suite '${params.TEST_SUITE}' completed successfully."
+        }
+        failure {
+            echo "Playwright pipeline failed. Review the Docker and test output above."
+        }
         always {
             archiveArtifacts(
                 artifacts: 'playwright-report/**, test-results/**, allure-results/**, custom-report/**, reports/**',
