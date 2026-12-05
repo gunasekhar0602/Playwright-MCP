@@ -1,5 +1,5 @@
 # Base image with Playwright v1.64.1, Node.js, and system dependencies
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
 
 # Set working directory
 # setting working directory in the image
