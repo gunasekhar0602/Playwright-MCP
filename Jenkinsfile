@@ -78,6 +78,13 @@ pipeline {
             echo "Playwright pipeline failed. Review the Docker and test output above."
         }
         always {
+            allure([
+                includeProperties: false,
+                jdk: '',
+                properties: [],
+                reportBuildPolicy: 'ALWAYS',
+                results: [[path: 'allure-results']]
+            ])
             archiveArtifacts(
                 artifacts: 'playwright-report/**, test-results/**, allure-results/**, custom-report/**, reports/**',
                 allowEmptyArchive: true,
