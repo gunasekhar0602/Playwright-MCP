@@ -8,7 +8,7 @@ test.describe('Core Shopping Journey', () => {
     await expect(page).toHaveURL(/saucedemo\.com\/$/);
     await expect(loginPage.errorMessage).toBeVisible();
 
-    // 2. Replace the credentials with username standard_user and password secret_sauce, then select Login. Test
+    // 2. Replace the credentials with username standard_user and password secret_sauce, then select Login.
     await loginPage.loginWithCredentials('standard_user', 'secret_sauce');
     await expect(page).toHaveURL(/\/inventory\.html$/);
     await expect(inventoryPage.productsHeading).toBeVisible();

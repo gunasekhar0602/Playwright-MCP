@@ -7,6 +7,10 @@ pipeline {
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
+    triggers {
+        pollSCM('H/1 * * * *')
+    }
+
     parameters {
         choice(
             name: 'TEST_SUITE',
