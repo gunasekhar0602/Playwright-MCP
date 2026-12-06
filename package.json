@@ -9,7 +9,10 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.11",
     "allure-playwright": "^3.16.0"
+  },
+  "dependencies": {
+    "fs": "^0.0.1-security"
   }
 }

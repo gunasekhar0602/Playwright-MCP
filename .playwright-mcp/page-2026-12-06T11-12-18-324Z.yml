@@ -1,0 +1,55 @@
+- generic [ref=e2]:
+  - generic [ref=e32]:
+    - heading " Sign in" [level=1] [ref=e33]:
+      - generic [ref=e34]: 
+      - text: Sign in
+    - generic [ref=e35]:
+      - text: 🔐 Try
+      - strong [ref=e36]: admin
+      - text: /
+      - strong [ref=e37]: admin123
+      - text: or
+      - strong [ref=e38]: testuser1
+      - text: /
+      - strong [ref=e39]: testuser123
+      - text: · choose storage below
+    - text: 
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: 
+          - text: Username
+        - generic [ref=e44]:
+          - generic [ref=e45]: 
+          - textbox " Username" [ref=e46]:
+            - /placeholder: Enter username
+            - text: admin
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]: 
+          - text: Password
+        - generic [ref=e50]:
+          - generic [ref=e51]: 
+          - textbox " Password" [ref=e52]:
+            - /placeholder: Enter password
+            - text: admin123
+      - generic [ref=e53]:
+        - generic [ref=e54]:
+          - generic [ref=e55]: 
+          - text: "Store:"
+        - generic [ref=e56] [cursor=pointer]:
+          - radio "🍪 Cookie" [checked] [ref=e57]
+          - text: 🍪 Cookie
+        - generic [ref=e58] [cursor=pointer]:
+          - radio "💾 Local" [ref=e59]
+          - text: 💾 Local
+        - generic [ref=e60] [cursor=pointer]:
+          - radio "⏳ Session" [ref=e61]
+          - text: ⏳ Session
+      - button " Login" [ref=e62] [cursor=pointer]:
+        - generic [ref=e63]: 
+        - text: Login
+    - generic [ref=e64]:
+      - generic [ref=e65]: 
+      - text: Session persists based on your choice
+  - text:         

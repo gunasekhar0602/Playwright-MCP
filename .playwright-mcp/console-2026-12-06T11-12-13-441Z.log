@@ -1,0 +1,2 @@
+[     282ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) @ https://sdetqa.vercel.app/login_app:1
+[     399ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://sdetqa.vercel.app/favicon.ico:1
